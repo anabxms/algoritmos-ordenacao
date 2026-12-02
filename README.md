@@ -15,7 +15,7 @@ $ sudo apt-get install haskell-platform
 Clone este repositório:
 
 ```
-$ git clone <https://github.com/anabxms/algoritmos-ordenacao>
+$ git clone https://github.com/anabxms/algoritmos-ordenacao
 ```
 
 Abra o **GHCI**, que é o modo interativo do Haskell 
@@ -31,7 +31,7 @@ Agora, você poderá carregar as funções digitando ```:l sorting_algorithms.hs
 Clone este repositório:
 
 ```
-$ git clone <https://github.com/anabxms/algoritmos-ordenacao>
+$ git clone https://github.com/anabxms/algoritmos-ordenacao
 ```
 
 Abra o terminal e compile o programa:
