@@ -31,15 +31,15 @@ void troca(int vtr[], int antigo, int novo)
 
 void selection(int vtr[], int tmnh)
 {
-	int indxMnr, aux;
+	int indxMnr;
 	for (int i = 0; i < tmnh -1; i++) {
 		indxMnr = i;
 		for (int j = i+1;j < tmnh; j++) {
 			if (vtr[j] < vtr[indxMnr]) {
 				indxMnr = j;
-				troca(vtr,i,j);
 			}
 		}
+		troca(vtr,i,indxMnr);
 	}
 }
 
@@ -70,12 +70,12 @@ void bubble(int vtr[],int tmnh){
 void fazerHeap(int vtr[], int tmnh, int iAtual) {
 	int esq, drta, pai, aux ;
 	pai = iAtual;
-	esq = (2*iAtual) ;
-	drta = (2*iAtual) + 1;
+	esq = (2*iAtual) + 1;
+	drta = (2*iAtual) + 2;
 	if(esq < tmnh && vtr[esq] > vtr[pai]) {
 		pai = esq;
 
-	} 
+	}
 	if(drta < tmnh && vtr[drta] > vtr[pai]){
 		pai = drta;
 	}
@@ -85,13 +85,13 @@ void fazerHeap(int vtr[], int tmnh, int iAtual) {
 		vtr[pai] = aux;
 		fazerHeap(vtr,tmnh,pai);
 	}
-}    
+}
 
 void heapSort(int vtr[], int tmnh) {
 	int aux, tmnhAux;
 	int i = (tmnh/2) - 1;
 	tmnhAux = tmnh -1;
-	
+
 	for(i; i >= 0; i--){
 		fazerHeap(vtr,tmnh,i);
 	}
@@ -164,7 +164,7 @@ void mergeRecursiva(int vtr[], int idxEsq, int idxDrta ){
 
 
 void mergeSort(int vtr[], int tmnh){
-	
+
 	mergeRecursiva(vtr, 0, tmnh - 1);
 
 }
@@ -173,16 +173,16 @@ void mergeSort(int vtr[], int tmnh){
 
 // troca = mesmo do selection
 
-int particiona(int vtr[], int esq, int drta) {	
+int particiona(int vtr[], int esq, int drta) {
 	int i = esq, j = drta ;
 	int pivo;
 	pivo = vtr[esq];
 
 	while(i < j){
-		while(vtr[i] <= pivo){
+		while(i < drta && vtr[i] <= pivo){
 			i++;
 		}
-		while(vtr[j] > pivo){
+		while(j > esq && vtr[j] > pivo){
 			j--;
 		}
 		if(i < j){
@@ -203,7 +203,7 @@ void quickRecursiva(int vtr[], int esq, int drta) {
 	}
 }
 void quickSort(int vtr[], int tmnh){
-	
+
 	quickRecursiva(vtr, 0, tmnh - 1);
 
 }
@@ -216,12 +216,12 @@ void imprimir(int vtr[], int tmnh) {
 			printf("%d ",vtr[i]);
 	}
 
-}   
+}
 
 // =-=-= Selecionar Arquivo =-=-= //
 
 void selecionar_arquivo(int array[], int *tamanho) {
-	
+
 	printf("\n");
 	printf("Selecione o arquivo que você deseja executar: \n");
 	printf("1) 1000                                       \n");
@@ -242,7 +242,7 @@ void selecionar_arquivo(int array[], int *tamanho) {
 		*tamanho = 1000;
 
 	} else if (arq == 2) {
-		
+
 		arquivo = fopen("5000.txt", "r");
 		*tamanho = 5000;
 
@@ -250,31 +250,31 @@ void selecionar_arquivo(int array[], int *tamanho) {
 
 		arquivo = fopen("10000.txt", "r");
 		*tamanho = 10000;
-			
+
 	} else if (arq == 4) {
 
 		arquivo = fopen("20000.txt", "r");
 		*tamanho = 20000;
 
 	} else if (arq == 5){
-	
+
 		arquivo = fopen("50000.txt", "r");
 		*tamanho = 50000;
 
 	} else if (arq == 6) {
-		
+
 		arquivo = fopen("75000.txt", "r");
 		*tamanho = 75000;
 
 	} else if (arq == 7) {
-		
+
 		arquivo = fopen("100000.txt", "r");
 		*tamanho = 100000;
-	
+
 	} else {
-		
+
 		printf("Valor inválido!");
-	
+
 	}
 
 	int cont = 0;
@@ -299,7 +299,7 @@ int main(void)
 	printf("4) Heap Sort                                   \n");
 	printf("5) Merge Sort                                   \n");
 	printf("6) Quick Sort                                   \n");
-	
+
 	int alg;
 	scanf("%d", &alg);
 
@@ -313,10 +313,10 @@ int main(void)
 		selecionar_arquivo(vetor, &tamanho);
 		insertion(vetor, tamanho);
 		imprimir(vetor, tamanho);
-		
+
 		fim = clock();
 		double Tempo = (fim - inicio) * 1000.0 / CLOCKS_PER_SEC;
-		
+
 		printf("\n\nTempo de execução: %g ms \n", Tempo);
 
 	} else if (alg == 2) {
@@ -329,7 +329,7 @@ int main(void)
 		selecionar_arquivo(vetor, &tamanho);
 		selection(vetor,tamanho);
 		imprimir(vetor,tamanho);
-		
+
 		fim = clock();
 		double Tempo = (fim - inicio) * 1000.0 / CLOCKS_PER_SEC;
 
@@ -345,7 +345,7 @@ int main(void)
 		selecionar_arquivo(vetor, &tamanho);
 		bubble(vetor,tamanho);
 		imprimir(vetor,tamanho);
-		
+
 		fim = clock();
 		double Tempo = (fim - inicio) * 1000.0 / CLOCKS_PER_SEC;
 
@@ -361,10 +361,10 @@ int main(void)
 		selecionar_arquivo(vetor, &tamanho);
 		heapSort(vetor, tamanho);
 		imprimir(vetor, tamanho);
-		
+
 		fim = clock();
 		double Tempo = (fim - inicio) * 1000.0 / CLOCKS_PER_SEC;
-		
+
 		printf("\n\nTempo de execução: %g ms \n", Tempo);
 
 	} else if (alg == 5) {
@@ -377,11 +377,11 @@ int main(void)
 		selecionar_arquivo(vetor, &tamanho);
 		mergeSort(vetor, tamanho);
 		imprimir(vetor, tamanho);
-		
+
 		fim = clock();
 		double Tempo = (fim - inicio) * 1000.0 / CLOCKS_PER_SEC;
-		
-		printf("\n\nTempo de execução: %g ms \n", Tempo);    
+
+		printf("\n\nTempo de execução: %g ms \n", Tempo);
 	} else if (alg == 6) {
 
 		clock_t inicio, fim;
@@ -395,13 +395,13 @@ int main(void)
 
 		fim = clock();
 		double Tempo = (fim - inicio) * 1000.0 / CLOCKS_PER_SEC;
-		
-		printf("\n\nTempo de execução: %g ms \n", Tempo);    
+
+		printf("\n\nTempo de execução: %g ms \n", Tempo);
 	} else {
-		
+
 		printf("Valor inválido!");
 
 	}
-	
+
 
 }
